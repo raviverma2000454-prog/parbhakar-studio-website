@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0a0d">
+  <meta name="description" content="Parbhakar Studio in Machhiwara Sahib captures weddings, ring ceremonies, pre-wedding shoots, maternity portraits and cinematic films. Get in touch to plan your shoot.">
+  <title>Parbhakar Studio | Wedding & Cinematic Photography - Machhiwara Sahib</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = { theme: { extend: { colors: { studio: { black: '#0a0a0d', dark: '#121217', card: '#17171e', gold: '#d4af37', goldLight: '#f3d576', goldDark: '#aa8622', silver: '#c4c4cc' } }, fontFamily: { serif: ['"Playfair Display"', 'serif'], sans: ['"Poppins"', 'sans-serif'] } } } };
+  </script>
+  <style>
+    :root { color-scheme: dark; }
+    body { background: #0a0a0d; color: #fff; font-family: Poppins, sans-serif; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a0d; }
+    ::-webkit-scrollbar-thumb { background: #2a2a35; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+    .glass-nav { background: rgba(10,10,13,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(212,175,55,.15); }
+    .text-gold-gradient { background: linear-gradient(135deg,#f3d576 0%,#d4af37 50%,#aa8622 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .75s ease, transform .75s ease; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    .viewfinder-card { position: relative; overflow: hidden; }
+    .vf-corner { position: absolute; width: 18px; height: 18px; border-color: rgba(212,175,55,.45); transition: all .3s ease; z-index: 2; pointer-events: none; }
+    .vf-tl { top: 12px; left: 12px; border-top: 2px solid; border-left: 2px solid; }
+    .vf-tr { top: 12px; right: 12px; border-top: 2px solid; border-right: 2px solid; }
+    .vf-bl { bottom: 12px; left: 12px; border-bottom: 2px solid; border-left: 2px solid; }
+    .vf-br { bottom: 12px; right: 12px; border-bottom: 2px solid; border-right: 2px solid; }
+    .viewfinder-card:hover .vf-corner { width: 27px; height: 27px; border-color: #d4af37; }
+    .photo-card img { transition: transform .7s ease, filter .5s ease; }
+    .photo-card:hover img { transform: scale(1.06); filter: brightness(.72); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+    @keyframes waPulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,.6); } 70% { box-shadow: 0 0 0 15px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
+    .animate-aperture { animation: spin 3s ease-in-out infinite; }
+    .animate-slow-spin { animation: spin 30s linear infinite; }
+    .rec-dot { animation: pulse 1.5s infinite; }
+    .wa-pulse { animation: waPulse 2.2s infinite; }
+    #preloader { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #0a0a0d; transition: opacity .5s ease, visibility .5s ease; }
+    #preloader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } .reveal { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body class="antialiased selection:bg-studio-gold selection:text-studio-black">
+  <div id="preloader" aria-hidden="true">
+    <svg class="w-16 h-16 text-studio-gold animate-aperture mb-5" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="50" cy="50" r="44" stroke-opacity=".35"/><circle cx="50" cy="50" r="14"/><path d="M50 6 64 40M88 28 58 46M88 72 56 58M50 94 36 60M12 72 42 54M12 28 44 42"/></svg>
+    <p class="font-serif text-xl tracking-[.25em] text-studio-gold uppercase">Parbhakar Studio</p><p class="text-xs tracking-[.2em] text-studio-silver/70 uppercase mt-2">Focusing your memories...</p>
+  </div>
+
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex items-center justify-between h-20">
+      <a href="#home" class="flex items-center gap-3 group" aria-label="Parbhakar Studio home">
+        <span class="w-10 h-10 flex items-center justify-center rounded-full bg-studio-gold/10 border border-studio-gold/40 text-studio-gold group-hover:rotate-90 transition-transform"><i class="fa-solid fa-camera-retro text-lg"></i></span>
+        <span><span class="block font-serif text-lg sm:text-xl font-bold tracking-wider">PARBHAKAR STUDIO</span><span class="block text-[10px] tracking-[.25em] text-studio-gold uppercase">Machhiwara Sahib</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7" aria-label="Main navigation">
+        <a href="#home" class="text-sm text-studio-silver hover:text-studio-gold transition-colors">Home</a><a href="#services" class="text-sm text-studio-silver hover:text-studio-gold transition-colors">Services</a><a href="#portfolio" class="text-sm text-studio-silver hover:text-studio-gold transition-colors">Portfolio</a><a href="#about" class="text-sm text-studio-silver hover:text-studio-gold transition-colors">About</a><a href="#contact" class="text-sm text-studio-silver hover:text-studio-gold transition-colors">Contact</a>
+        <a href="#book" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-studio-gold to-studio-goldDark text-studio-black font-semibold text-sm hover:shadow-[0_0_20px_rgba(212,175,55,.4)] transition">Book Now</a>
+      </nav>
+      <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2.5 rounded-xl bg-studio-card border border-white/10 text-studio-gold"><i class="fa-solid fa-bars text-xl" id="menu-icon" aria-hidden="true"></i></button>
+    </div></div>
+    <nav id="mobile-menu" class="hidden md:hidden bg-studio-dark/95 backdrop-blur-xl border-b border-studio-gold/20" aria-label="Mobile navigation">
+      <div class="px-4 pt-3 pb-6 space-y-1"><a href="#home" class="mobile-link block px-4 py-3 rounded-xl hover:bg-studio-gold/10">Home</a><a href="#services" class="mobile-link block px-4 py-3 rounded-xl hover:bg-studio-gold/10">Services</a><a href="#portfolio" class="mobile-link block px-4 py-3 rounded-xl hover:bg-studio-gold/10">Portfolio</a><a href="#about" class="mobile-link block px-4 py-3 rounded-xl hover:bg-studio-gold/10">About</a><a href="#book" class="mobile-link block px-4 py-3 rounded-xl hover:bg-studio-gold/10">Book Now</a><a href="#contact" class="mobile-link block px-4 py-3 rounded-xl hover:bg-studio-gold/10">Contact</a>
+        <div class="pt-3 flex gap-3 px-4"><a href="tel:+919815173066" class="flex-1 text-center py-3 rounded-xl border border-studio-gold/40 text-studio-gold text-sm font-semibold"><i class="fa-solid fa-phone mr-2"></i>Call</a><a href="https://wa.me/919815173066" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-3 rounded-xl bg-green-600 text-white text-sm font-semibold"><i class="fa-brands fa-whatsapp mr-2"></i>WhatsApp</a></div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+      <canvas id="bokeh-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.08)_0%,rgba(10,10,13,0.94)_70%)] pointer-events-none"></div>
+      <div class="absolute inset-6 sm:inset-10 pointer-events-none hidden sm:block" aria-hidden="true"><div class="absolute top-14 left-0 flex items-center gap-2 text-xs font-mono tracking-widest text-studio-silver/60"><span class="w-2 h-2 rounded-full bg-red-500 rec-dot"></span>REC 4K • 60FPS</div><div class="absolute top-14 right-0 text-xs font-mono tracking-widest text-studio-silver/60">ISO 100 &nbsp;|&nbsp; f/1.4 &nbsp;|&nbsp; 1/250s</div><div class="absolute top-12 left-0 w-8 h-8 border-t-2 border-l-2 border-studio-gold/30"></div><div class="absolute top-12 right-0 w-8 h-8 border-t-2 border-r-2 border-studio-gold/30"></div><div class="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-studio-gold/30"></div><div class="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-studio-gold/30"></div></div>
+      <div class="absolute w-[320px] h-[320px] sm:w-[500px] sm:h-[500px] rounded-full border border-dashed border-studio-gold/15 animate-slow-spin pointer-events-none" aria-hidden="true"></div><div class="absolute w-[240px] h-[240px] sm:w-[380px] sm:h-[380px] rounded-full border border-studio-gold/10 pointer-events-none" aria-hidden="true"></div>
+      <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center py-20">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-studio-gold/10 border border-studio-gold/30 text-studio-gold text-xs sm:text-sm tracking-widest uppercase mb-6"><i class="fa-solid fa-camera-retro" aria-hidden="true"></i><span>Luxury Photography &amp; Cinematography</span></div>
+        <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6 leading-tight"><span>Parbhakar</span><span class="text-gold-gradient block sm:inline"> Studio</span></h1>
+        <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-studio-silver font-light leading-relaxed mb-10">Capturing timeless emotions with cinematic artistry. Specialists in <span class="text-white font-medium">wedding shoots</span>, <span class="text-white font-medium">ring ceremonies</span>, <span class="text-white font-medium">pre-wedding shoots</span>, <span class="text-white font-medium">maternity portraits</span> and <span class="text-white font-medium">professional video editing</span>.</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4"><a href="#book" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-studio-gold via-studio-goldLight to-studio-gold text-studio-black font-semibold shadow-[0_0_25px_rgba(212,175,55,.3)] hover:-translate-y-1 transition flex items-center justify-center gap-2"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i>Book Your Shoot</a><a href="https://wa.me/919815173066?text=Hello%20Parbhakar%20Studio!%20I%20would%20like%20to%20inquire%20about%20a%20shoot." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-full bg-studio-card/80 border border-studio-gold/40 text-white font-semibold hover:bg-studio-gold/15 transition flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-green-400 text-xl" aria-hidden="true"></i>WhatsApp Now</a></div>
+        <p class="mt-10 text-sm text-studio-silver/80"><i class="fa-solid fa-location-dot text-studio-gold mr-2" aria-hidden="true"></i>Near Civil Hospital, Machhiwara Sahib</p>
+      </div>
+      <a href="#services" aria-label="Explore our services" class="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-studio-silver/60 hover:text-studio-gold"><span class="text-[10px] tracking-[.25em] uppercase">Explore</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
+    </section>
+
+    <section class="bg-studio-dark border-y border-studio-gold/15 py-12" aria-label="Studio highlights"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div class="reveal"><p class="font-serif text-3xl sm:text-4xl font-bold text-gold-gradient"><span class="stat-counter" data-target="500">0</span>+</p><p class="text-xs sm:text-sm text-studio-silver uppercase tracking-widest mt-2">Weddings Captured</p></div><div class="reveal"><p class="font-serif text-3xl sm:text-4xl font-bold text-gold-gradient"><span class="stat-counter" data-target="1000">0</span>+</p><p class="text-xs sm:text-sm text-studio-silver uppercase tracking-widest mt-2">Happy Clients</p></div><div class="reveal"><p class="font-serif text-3xl sm:text-4xl font-bold text-gold-gradient"><span class="stat-counter" data-target="4">0</span>K</p><p class="text-xs sm:text-sm text-studio-silver uppercase tracking-widest mt-2">Cinematic Quality</p></div><div class="reveal"><p class="font-serif text-3xl sm:text-4xl font-bold text-gold-gradient"><span class="stat-counter" data-target="100">0</span>%</p><p class="text-xs sm:text-sm text-studio-silver uppercase tracking-widest mt-2">Creative Passion</p></div>
+    </div></div></section>
+
+    <section id="services" class="py-24 relative"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal"><span class="text-xs font-semibold tracking-[.3em] uppercase text-studio-gold">What we do</span><h2 class="font-serif text-4xl sm:text-5xl font-bold mt-4">Stories worth <span class="text-gold-gradient">remembering</span></h2><p class="text-studio-silver mt-5 leading-relaxed">From the first look to the last dance, we create photographs and films that bring you back to how it felt.</p></div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <article class="viewfinder-card reveal rounded-2xl bg-studio-card border border-white/5 p-7 hover:border-studio-gold/40 transition"><span class="vf-corner vf-tl"></span><span class="vf-corner vf-tr"></span><span class="vf-corner vf-bl"></span><span class="vf-corner vf-br"></span><i class="fa-solid fa-ring text-3xl text-studio-gold" aria-hidden="true"></i><h3 class="font-serif text-2xl mt-5 mb-3">Wedding Photography</h3><p class="text-sm text-studio-silver leading-relaxed">Honest, artful coverage of your celebration—from quiet preparations to the joyful moments on the dance floor.</p></article>
+        <article class="viewfinder-card reveal rounded-2xl bg-studio-card border border-white/5 p-7 hover:border-studio-gold/40 transition"><span class="vf-corner vf-tl"></span><span class="vf-corner vf-tr"></span><span class="vf-corner vf-bl"></span><span class="vf-corner vf-br"></span><i class="fa-solid fa-heart text-3xl text-studio-gold" aria-hidden="true"></i><h3 class="font-serif text-2xl mt-5 mb-3">Pre-Wedding Shoots</h3><p class="text-sm text-studio-silver leading-relaxed">A relaxed, personal session that tells your story together in a location and style you love.</p></article>
+        <article class="viewfinder-card reveal rounded-2xl bg-studio-card border border-white/5 p-7 hover:border-studio-gold/40 transition"><span class="vf-corner vf-tl"></span><span class="vf-corner vf-tr"></span><span class="vf-corner vf-bl"></span><span class="vf-corner vf-br"></span><i class="fa-solid fa-gem text-3xl text-studio-gold" aria-hidden="true"></i><h3 class="font-serif text-2xl mt-5 mb-3">Ring Ceremonies</h3><p class="text-sm text-studio-silver leading-relaxed">Beautifully documented engagement celebrations, family moments and all the details in between.</p></article>
+        <article class="viewfinder-card reveal rounded-2xl bg-studio-card border border-white/5 p-7 hover:border-studio-gold/40 transition"><span class="vf-corner vf-tl"></span><span class="vf-corner vf-tr"></span><span class="vf-corner vf-bl"></span><span class="vf-corner vf-br"></span><i class="fa-solid fa-person-pregnant text-3xl text-studio-gold" aria-hidden="true"></i><h3 class="font-serif text-2xl mt-5 mb-3">Maternity Portraits</h3><p class="text-sm text-studio-silver leading-relaxed">Warm, thoughtful portraits celebrating the anticipation and connection of this special chapter.</p></article>
+        <article class="viewfinder-card reveal rounded-2xl bg-studio-card border border-white/5 p-7 hover:border-studio-gold/40 transition"><span class="vf-corner vf-tl"></span><span class="vf-corner vf-tr"></span><span class="vf-corner vf-bl"></span><span class="vf-corner vf-br"></span><i class="fa-solid fa-film text-3xl text-studio-gold" aria-hidden="true"></i><h3 class="font-serif text-2xl mt-5 mb-3">Cinematic Films</h3><p class="text-sm text-studio-silver leading-relaxed">A polished film of your day, crafted with music, movement and the little moments that make it yours.</p></article>
+        <article class="viewfinder-card reveal rounded-2xl bg-studio-card border border-white/5 p-7 hover:border-studio-gold/40 transition"><span class="vf-corner vf-tl"></span><span class="vf-corner vf-tr"></span><span class="vf-corner vf-bl"></span><span class="vf-corner vf-br"></span><i class="fa-solid fa-wand-magic-sparkles text-3xl text-studio-gold" aria-hidden="true"></i><h3 class="font-serif text-2xl mt-5 mb-3">Photo &amp; Video Editing</h3><p class="text-sm text-studio-silver leading-relaxed">Careful color, sound and story finishing that gives your images and films a timeless feel.</p></article>
+      </div>
+    </div></section>
+
+    <section id="portfolio" class="py-24 bg-studio-dark/70 border-y border-white/5"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal"><span class="text-xs font-semibold tracking-[.3em] uppercase text-studio-gold">Selected moments</span><h2 class="font-serif text-4xl sm:text-5xl font-bold mt-4">A glimpse of the <span class="text-gold-gradient">magic</span></h2><p class="text-studio-silver mt-5">Every celebration has its own rhythm. Here are a few moments that inspire us.</p></div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <figure class="photo-card viewfinder-card reveal rounded-2xl aspect-[4/3] bg-studio-card"><img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Wedding couple sharing a joyful moment" loading="lazy"><figcaption class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/80 to-transparent"><span class="text-studio-gold text-xs uppercase tracking-widest">Wedding stories</span><h3 class="font-serif text-xl mt-1">The beginning of forever</h3></figcaption><span class="vf-corner vf-tl"></span><span class="vf-corner vf-tr"></span><span class="vf-corner vf-bl"></span><span class="vf-corner vf-br"></span></figure>
+        <figure class="photo-card viewfinder-card reveal rounded-2xl aspect-[4/3] bg-studio-card"><img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Bride and groom celebrating their wedding" loading="lazy"><figcaption class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/80 to-transparent"><span class="text-studio-gold text-xs uppercase tracking-widest">Celebrations</span><h3 class="font-serif text-xl mt-1">A day full of joy</h3></figcaption><span class="vf-corner vf-tl"></span><span class="vf-corner vf-tr"></span><span class="vf-corner vf-bl"></span><span class="vf-corner vf-br"></span></figure>
+        <figure class="photo-card viewfinder-card reveal rounded-2xl aspect-[4/3] bg-studio-card"><img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Wedding couple walking together outdoors" loading="lazy"><figcaption class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/80 to-transparent"><span class="text-studio-gold text-xs uppercase tracking-widest">Couple portraits</span><h3 class="font-serif text-xl mt-1">Just the two of you</h3></figcaption><span class="vf-corner vf-tl"></span><span class="vf-corner vf-tr"></span><span class="vf-corner vf-bl"></span><span class="vf-corner vf-br"></span></figure>
+        <figure class="photo-card viewfinder-card reveal rounded-2xl aspect-[4/3] bg-studio-card"><img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Wedding rings and celebration details" loading="lazy"><figcaption class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/80 to-transparent"><span class="text-studio-gold text-xs uppercase tracking-widest">The details</span><h3 class="font-serif text-xl mt-1">Little things, lasting memories</h3></figcaption><span class="vf-corner vf-tl"></span><span class="vf-corner vf-tr"></span><span class="vf-corner vf-bl"></span><span class="vf-corner vf-br"></span></figure>
+        <figure class="photo-card viewfinder-card reveal rounded-2xl aspect-[4/3] bg-studio-card"><img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Wedding table set for a celebration" loading="lazy"><figcaption class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/80 to-transparent"><span class="text-studio-gold text-xs uppercase tracking-widest">Wedding moments</span><h3 class="font-serif text-xl mt-1">Made to be remembered</h3></figcaption><span class="vf-corner vf-tl"></span><span class="vf-corner vf-tr"></span><span class="vf-corner vf-bl"></span><span class="vf-corner vf-br"></span></figure>
+        <figure class="photo-card viewfinder-card reveal rounded-2xl aspect-[4/3] bg-studio-card"><img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Romantic couple portrait in warm evening light" loading="lazy"><figcaption class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/80 to-transparent"><span class="text-studio-gold text-xs uppercase tracking-widest">Love stories</span><h3 class="font-serif text-xl mt-1">A little cinematic magic</h3></figcaption><span class="vf-corner vf-tl"></span><span class="vf-corner vf-tr"></span><span class="vf-corner vf-bl"></span><span class="vf-corner vf-br"></span></figure>
+      </div>
+      <p class="text-center text-xs text-studio-silver/60 mt-6">Portfolio images shown for visual preview.</p>
+    </div></section>
+
+    <section id="about" class="py-24"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="relative reveal"><div class="absolute -inset-3 border border-studio-gold/25 rounded-3xl translate-x-2 translate-y-2" aria-hidden="true"></div><img class="relative w-full aspect-[4/3] object-cover rounded-2xl" src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&amp;fit=crop&amp;w=1100&amp;q=80" alt="Camera ready to capture a special moment" loading="lazy"></div>
+      <div class="reveal"><span class="text-xs font-semibold tracking-[.3em] uppercase text-studio-gold">Behind the lens</span><h2 class="font-serif text-4xl sm:text-5xl font-bold mt-4 mb-6">Your moments,<br><span class="text-gold-gradient">beautifully preserved.</span></h2><p class="text-studio-silver leading-relaxed mb-5">At Parbhakar Studio, we believe the best photographs feel like you. Our approach blends thoughtful direction with an eye for the spontaneous moments that make every celebration personal.</p><p class="text-studio-silver leading-relaxed mb-8">Based near Civil Hospital in Machhiwara Sahib, we work with couples and families to create photographs and films they’ll love returning to for years to come.</p><a href="#contact" class="inline-flex items-center gap-2 text-studio-gold font-semibold hover:text-studio-goldLight transition">Let’s plan something special <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+    </div></section>
+
+    <section class="py-20 bg-studio-dark border-y border-studio-gold/10"><div class="max-w-4xl mx-auto px-4 text-center reveal"><i class="fa-solid fa-quote-left text-3xl text-studio-gold/70" aria-hidden="true"></i><blockquote class="font-serif text-2xl sm:text-3xl leading-relaxed mt-5">“The best thing about a photograph is that it never changes, even when the people in it do.”</blockquote><p class="text-xs tracking-[.25em] uppercase text-studio-gold mt-6">A little reminder to hold on to what matters</p></div></section>
+
+    <section id="book" class="py-24"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="grid lg:grid-cols-2 gap-12 items-start">
+      <div class="reveal"><span class="text-xs font-semibold tracking-[.3em] uppercase text-studio-gold">Make it unforgettable</span><h2 class="font-serif text-4xl sm:text-5xl font-bold mt-4 mb-5">Let’s tell your <span class="text-gold-gradient">story.</span></h2><p class="text-studio-silver leading-relaxed mb-7">Tell us a little about the occasion and we’ll get back to you to discuss the details. Your message opens in WhatsApp so you can send it directly to the studio.</p><div class="flex items-center gap-4 p-5 rounded-2xl bg-studio-card border border-white/5"><span class="w-12 h-12 rounded-full bg-studio-gold/10 flex items-center justify-center text-studio-gold"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i></span><div><p class="font-semibold">Planning a date?</p><p class="text-sm text-studio-silver">Reach out early to check availability.</p></div></div></div>
+      <form id="booking-form" class="reveal rounded-2xl bg-studio-card border border-studio-gold/20 p-6 sm:p-8 space-y-5">
+        <div><label for="name" class="block text-sm font-medium mb-2">Your name</label><input id="name" name="name" required maxlength="80" autocomplete="name" class="w-full rounded-xl bg-studio-black border border-white/10 px-4 py-3 text-white placeholder-studio-silver/40 focus:outline-none focus:border-studio-gold" placeholder="Name"></div>
+        <div class="grid sm:grid-cols-2 gap-5"><div><label for="phone" class="block text-sm font-medium mb-2">Phone number</label><input id="phone" name="phone" type="tel" required maxlength="30" autocomplete="tel" class="w-full rounded-xl bg-studio-black border border-white/10 px-4 py-3 text-white placeholder-studio-silver/40 focus:outline-none focus:border-studio-gold" placeholder="Your number"></div><div><label for="service" class="block text-sm font-medium mb-2">Occasion</label><select id="service" name="service" required class="w-full rounded-xl bg-studio-black border border-white/10 px-4 py-3 text-white focus:outline-none focus:border-studio-gold"><option value="" disabled selected>Select a service</option><option>Wedding photography</option><option>Pre-wedding shoot</option><option>Ring ceremony</option><option>Maternity portraits</option><option>Cinematic film / editing</option><option>Other</option></select></div></div>
+        <div><label for="date" class="block text-sm font-medium mb-2">Event date <span class="text-studio-silver/60">(optional)</span></label><input id="date" name="date" type="date" class="w-full rounded-xl bg-studio-black border border-white/10 px-4 py-3 text-white focus:outline-none focus:border-studio-gold"></div>
+        <div><label for="message" class="block text-sm font-medium mb-2">A few details <span class="text-studio-silver/60">(optional)</span></label><textarea id="message" name="message" rows="3" maxlength="500" class="w-full rounded-xl bg-studio-black border border-white/10 px-4 py-3 text-white placeholder-studio-silver/40 focus:outline-none focus:border-studio-gold" placeholder="Share anything you'd like us to know"></textarea></div>
+        <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-studio-gold to-studio-goldDark py-4 text-studio-black font-semibold hover:shadow-[0_0_22px_rgba(212,175,55,.35)] transition flex justify-center items-center gap-2"><i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i>Continue in WhatsApp</button><p class="text-xs text-studio-silver/60 text-center">Your details are used only to prepare your WhatsApp message.</p>
+      </form>
+    </div></div></section>
+
+    <section id="contact" class="py-20 bg-studio-dark border-t border-studio-gold/10"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="text-center mb-12 reveal"><span class="text-xs font-semibold tracking-[.3em] uppercase text-studio-gold">Get in touch</span><h2 class="font-serif text-4xl sm:text-5xl font-bold mt-4">We’d love to hear <span class="text-gold-gradient">from you.</span></h2></div><div class="grid sm:grid-cols-3 gap-5">
+      <a href="tel:+919815173066" class="reveal rounded-2xl bg-studio-card border border-white/5 p-6 text-center hover:border-studio-gold/40 transition"><i class="fa-solid fa-phone text-2xl text-studio-gold" aria-hidden="true"></i><h3 class="font-semibold mt-4">Call the studio</h3><p class="text-sm text-studio-silver mt-2">+91 98151 73066</p></a>
+      <a href="https://wa.me/919815173066" target="_blank" rel="noopener noreferrer" class="reveal rounded-2xl bg-studio-card border border-white/5 p-6 text-center hover:border-studio-gold/40 transition"><i class="fa-brands fa-whatsapp text-2xl text-green-400" aria-hidden="true"></i><h3 class="font-semibold mt-4">WhatsApp</h3><p class="text-sm text-studio-silver mt-2">Chat with us about your plans</p></a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Near+Civil+Hospital%2C+Machhiwara+Sahib" target="_blank" rel="noopener noreferrer" class="reveal rounded-2xl bg-studio-card border border-white/5 p-6 text-center hover:border-studio-gold/40 transition"><i class="fa-solid fa-location-dot text-2xl text-studio-gold" aria-hidden="true"></i><h3 class="font-semibold mt-4">Visit us</h3><p class="text-sm text-studio-silver mt-2">Near Civil Hospital, Machhiwara Sahib</p></a>
+    </div></div></section>
+  </main>
+
+  <footer class="py-8 border-t border-white/5"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4"><a href="#home" class="font-serif font-bold tracking-wider">PARBHAKAR <span class="text-studio-gold">STUDIO</span></a><p class="text-xs text-studio-silver/60 text-center">© <span id="year"></span> Parbhakar Studio · Machhiwara Sahib</p><a href="#home" class="text-sm text-studio-silver hover:text-studio-gold transition">Back to top ↑</a></div></footer>
+  <a href="https://wa.me/919815173066" target="_blank" rel="noopener noreferrer" aria-label="Chat with Parbhakar Studio on WhatsApp" class="wa-pulse fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-green-500 text-white flex items-center justify-center text-3xl hover:scale-105 transition"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+
+  <script>
+    (() => {
+      const preloader = document.getElementById('preloader');
+      const hidePreloader = () => preloader?.classList.add('is-hidden');
+      window.addEventListener('load', hidePreloader, { once: true });
+      window.setTimeout(hidePreloader, 2500);
+
+      const menuButton = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('menu-icon');
+      const closeMenu = () => {
+        menu.classList.add('hidden');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Open menu');
+        menuIcon.className = 'fa-solid fa-bars text-xl';
+      };
+      menuButton.addEventListener('click', () => {
+        const opening = menu.classList.contains('hidden');
+        menu.classList.toggle('hidden', !opening);
+        menuButton.setAttribute('aria-expanded', String(opening));
+        menuButton.setAttribute('aria-label', opening ? 'Close menu' : 'Open menu');
+        menuIcon.className = opening ? 'fa-solid fa-xmark text-xl' : 'fa-solid fa-bars text-xl';
+      });
+      menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+
+      const revealItems = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.12 });
+        revealItems.forEach(item => revealObserver.observe(item));
+      } else {
+        revealItems.forEach(item => item.classList.add('active'));
+      }
+
+      const counters = document.querySelectorAll('.stat-counter');
+      const countUp = element => {
+        const target = Number(element.dataset.target);
+        const start = performance.now();
+        const duration = 1400;
+        const step = now => {
+          const progress = Math.min((now - start) / duration, 1);
+          element.textContent = String(Math.round(target * (1 - Math.pow(1 - progress, 3))));
+          if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+      if ('IntersectionObserver' in window) {
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            countUp(entry.target);
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.5 });
+        counters.forEach(counter => counterObserver.observe(counter));
+      } else {
+        counters.forEach(counter => { counter.textContent = counter.dataset.target; });
+      }
+
+      const canvas = document.getElementById('bokeh-canvas');
+      const context = canvas.getContext('2d');
+      let particles = [];
+      let frame;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const resizeCanvas = () => {
+        const rect = canvas.getBoundingClientRect();
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(rect.width * ratio);
+        canvas.height = Math.floor(rect.height * ratio);
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        particles = Array.from({ length: Math.min(42, Math.floor(rect.width / 22)) }, () => ({ x: Math.random() * rect.width, y: Math.random() * rect.height, radius: 1 + Math.random() * 3, speed: .12 + Math.random() * .28, alpha: .08 + Math.random() * .3 }));
+        if (reducedMotion) drawBokeh(false);
+      };
+      const drawBokeh = (animate = true) => {
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
+        context.clearRect(0, 0, width, height);
+        particles.forEach(particle => {
+          context.beginPath();
+          context.fillStyle = `rgba(212,175,55,${particle.alpha})`;
+          context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+          context.fill();
+          if (animate) {
+            particle.y -= particle.speed;
+            if (particle.y < -5) { particle.y = height + 5; particle.x = Math.random() * width; }
+          }
+        });
+        if (animate) frame = requestAnimationFrame(() => drawBokeh(true));
+      };
+      resizeCanvas();
+      if (!reducedMotion) frame = requestAnimationFrame(() => drawBokeh(true));
+      window.addEventListener('resize', () => {
+        cancelAnimationFrame(frame);
+        resizeCanvas();
+        if (!reducedMotion) frame = requestAnimationFrame(() => drawBokeh(true));
+      }, { passive: true });
+
+      document.getElementById('booking-form').addEventListener('submit', event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        if (!form.reportValidity()) return;
+        const data = new FormData(form);
+        const lines = [
+          'Hello Parbhakar Studio! I would like to inquire about a shoot.',
+          `Name: ${data.get('name')}`,
+          `Phone: ${data.get('phone')}`,
+          `Occasion: ${data.get('service')}`,
+          data.get('date') ? `Event date: ${data.get('date')}` : '',
+          data.get('message') ? `Details: ${data.get('message')}` : ''
+        ].filter(Boolean);
+        window.open(`https://wa.me/919815173066?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
+      });
+      document.getElementById('year').textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>
